@@ -1,0 +1,112 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Car car = new Car("Toyota", "Corolla", 2022, 4);
+        Motorcycle motorcycle = new Motorcycle("Honda", "CB500", 2021, false);
+
+        Vehicle[] vehicles = { car, motorcycle };
+
+        foreach (Vehicle vehicle in vehicles)
+        {
+            Console.WriteLine(vehicle.GetInfo());
+            vehicle.StartEngine();
+
+            if (vehicle is IDrivable)
+            {
+                IDrivable drivable = (IDrivable)vehicle;
+                drivable.Drive();
+            }
+
+            Console.WriteLine();
+        }
+    }
+}
+
+abstract class Vehicle
+{
+    protected string brand;
+    protected string model;
+    protected int year;
+
+    public string Brand { get { return brand; } }
+    public string Model { get { return model; } }
+    public int Year { get { return year; } }
+
+    public Vehicle(string brand, string model, int year)
+    {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+    }
+
+    public abstract void StartEngine();
+
+    public virtual string GetInfo()
+    {
+        return brand + " " + model + ", year: " + year;
+    }
+}
+
+interface IDrivable
+{
+    void Drive();
+}
+
+class Car : Vehicle, IDrivable
+{
+    private int numberOfDoors;
+
+    public int NumberOfDoors { get { return numberOfDoors; } }
+
+    public Car(string brand, string model, int year, int numberOfDoors)
+        : base(brand, model, year)
+    {
+        this.numberOfDoors = numberOfDoors;
+    }
+
+    public override void StartEngine()
+    {
+        Console.WriteLine("Car engine started.");
+    }
+
+    public override string GetInfo()
+    {
+        return base.GetInfo() + ", doors: " + numberOfDoors;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine("Car is driving.");
+    }
+}
+
+class Motorcycle : Vehicle, IDrivable
+{
+    private bool hasSidecar;
+
+    public bool HasSidecar { get { return hasSidecar; } }
+
+    public Motorcycle(string brand, string model, int year, bool hasSidecar)
+        : base(brand, model, year)
+    {
+        this.hasSidecar = hasSidecar;
+    }
+
+    public override void StartEngine()
+    {
+        Console.WriteLine("Motorcycle engine started.");
+    }
+
+    public override string GetInfo()
+    {
+        return base.GetInfo() + ", sidecar: " + hasSidecar;
+    }
+
+    public void Drive()
+    {
+        Console.WriteLine("Motorcycle is driving.");
+    }
+}
